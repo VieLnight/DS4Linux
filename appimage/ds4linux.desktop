@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DS4Linux
+Comment=DualShock 4 input layer with DS4/Xbox emulation
+Exec=ds4linux
+Icon=ds4linux
+Terminal=false
+Categories=Utility;System;Settings;
+Keywords=controller;gamepad;dualshock;ds4;xbox;
