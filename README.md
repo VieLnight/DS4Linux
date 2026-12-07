@@ -285,12 +285,19 @@ git diff --check
 
 ---
 
+## 🔮 What to expect in the future?
+
+Well cool stuff I guess? I'm going to add support for other controllers too, like PS5, Nintendo, Steam Controller, etc to the app. I'm also going to make the UI better with time making it easier to use and navigate. also making the app run easier and being more user friendly because more beginners noobs are joining the Linux force that don't want to see the terminal so I have those people in mind. But I do want people to contribute as much as possible since I only use free models of AIs and I can't make much progress.
+Its not in my plan to discontinue this project any time soon I will put time for it until its stable enough.
+
 ## 📜 License
 
 DS4Linux is free and open-source software licensed under:
 
 **GPL-2.0-or-later**
 
-Made with ❤️ for Linux controller enthusiasts.
+Lots of thanks to https://github.com/ds4windowsapp/DS4Windows and https://github.com/kozec/sc-controller
 
-**Enjoy gaming! 🎮**
+Made with ❤️ for Linux users like myself.
+
+**Thanks for trying out DS4Linux. Enjoy gaming and playing games outside of Steam! 🎮**
