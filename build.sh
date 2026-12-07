@@ -37,6 +37,30 @@ pip install --quiet PySide6 evdev pyudev
 say "running smoke test"
 PYTHONPATH=src python tests/smoke_test.py
 
+say "testing actual application startup"
+set +e
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src \
+  timeout 8s "$BUILD/venv/bin/python" -m ds4linux
+STATUS=$?
+set -e
+
+if [ "$STATUS" -ne 0 ] && [ "$STATUS" -ne 124 ]; then
+  die "Application startup failed (exit $STATUS)"
+fi
+say "application startup test passed"
+
+say "testing actual application startup"
+set +e
+QT_QPA_PLATFORM=offscreen PYTHONPATH=src \
+  timeout 8s "$BUILD/venv/bin/python" -m ds4linux
+STATUS=$?
+set -e
+
+if [ "$STATUS" -ne 0 ] && [ "$STATUS" -ne 124 ]; then
+  die "Application startup failed (exit $STATUS)"
+fi
+say "application startup test passed"
+
 # ---- appdir --------------------------------------------------------------
 say "assembling AppDir"
 mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/lib/pyext" \
@@ -57,6 +81,30 @@ find "$APPDIR/usr/lib/pyext" -name '*.pyc' -delete
 find "$APPDIR/usr/lib/pyext" -name '__pycache__' -type d -exec rm -rf {} + || true
 
 install -m755 appimage/AppRun "$APPDIR/AppRun"
+
+# Desktop launcher resolves this executable through AppImage PATH.
+cat > "$APPDIR/usr/bin/ds4linux" <<'EOF'
+#!/bin/sh
+exec "$APPDIR/AppRun" "$@"
+EOF
+chmod 755 "$APPDIR/usr/bin/ds4linux"
+
+# AppStream metadata
+mkdir -p "$APPDIR/usr/share/metainfo"
+install -m644 packaging/ds4linux.appdata.xml \
+  "$APPDIR/usr/share/metainfo/ds4linux.appdata.xml"
+
+# Desktop launcher resolves this executable through AppImage PATH.
+cat > "$APPDIR/usr/bin/ds4linux" <<'EOF'
+#!/bin/sh
+exec "$APPDIR/AppRun" "$@"
+EOF
+chmod 755 "$APPDIR/usr/bin/ds4linux"
+
+# AppStream metadata
+mkdir -p "$APPDIR/usr/share/metainfo"
+install -m644 packaging/ds4linux.appdata.xml \
+  "$APPDIR/usr/share/metainfo/ds4linux.appdata.xml"
 install -m644 appimage/ds4linux.desktop "$APPDIR/ds4linux.desktop"
 install -m644 appimage/ds4linux.desktop "$APPDIR/usr/share/applications/"
 install -m644 appimage/ds4linux.svg "$APPDIR/ds4linux.svg"

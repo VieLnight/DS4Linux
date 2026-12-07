@@ -5,5 +5,5 @@ Comment=DualShock 4 input layer with DS4/Xbox emulation
 Exec=ds4linux
 Icon=ds4linux
 Terminal=false
-Categories=Utility;System;Settings;
+Categories=Utility;Game;
 Keywords=controller;gamepad;dualshock;ds4;xbox;

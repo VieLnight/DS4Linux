@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ds4linux</id>
+  <name>DS4Linux</name>
+  <summary>DualShock 4 controller configuration and emulation</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <description>
+    <p>
+      Configure DualShock 4 controllers on Linux.
+      Customize controller profiles, stick dead zones,
+      controller output and light bar settings.
+    </p>
+  </description>
+  <launchable type="desktop-id">ds4linux.desktop</launchable>
+</component>

@@ -8,9 +8,9 @@ from evdev import AbsInfo, UInput, ecodes as e
 
 from .constants import PROFILE_DS4, PROFILE_X360, PROFILE_XONE, PROFILE_XSERIES
 
-STICK = AbsInfo(0, -32768, 32767, 0, 0)
-TRIG = AbsInfo(0, 0, 255, 0, 0)
-HAT = AbsInfo(0, -1, 1, 0, 0)
+STICK = AbsInfo(0, -32768, 32767, 0, 0, 0)
+TRIG = AbsInfo(0, 0, 255, 0, 0, 0)
+HAT = AbsInfo(0, -1, 1, 0, 0, 0)
 
 XBOX_IDS = {
     PROFILE_X360: (0x045E, 0x028E, "Microsoft X-Box 360 pad"),
@@ -32,8 +32,8 @@ DS4_BUTTONS = {
     "l3": e.BTN_THUMBL, "r3": e.BTN_THUMBR,
 }
 
-TOUCH = AbsInfo(0, 0, 1919, 0, 0)
-TOUCH_Y = AbsInfo(0, 0, 941, 0, 0)
+TOUCH = AbsInfo(0, 0, 1919, 0, 0, 0)
+TOUCH_Y = AbsInfo(0, 0, 941, 0, 0, 0)
 
 
 class VirtualPad:
@@ -58,8 +58,8 @@ class VirtualPad:
         if self.profile == PROFILE_DS4:
             keys = set(DS4_BUTTONS.values()) | {e.BTN_TOUCH}
             events[e.EV_ABS].update({
-                e.ABS_MT_SLOT: AbsInfo(0, 0, 1, 0, 0),
-                e.ABS_MT_TRACKING_ID: AbsInfo(0, 0, 65535, 0, 0),
+                e.ABS_MT_SLOT: AbsInfo(0, 0, 1, 0, 0, 0),
+                e.ABS_MT_TRACKING_ID: AbsInfo(0, 0, 65535, 0, 0, 0),
                 e.ABS_MT_POSITION_X: TOUCH,
                 e.ABS_MT_POSITION_Y: TOUCH_Y,
             })
@@ -74,7 +74,7 @@ class VirtualPad:
 
         self.ui = UInput(
             events, name=name, vendor=vendor, product=product,
-            version=version, bustype=e.BUS_USB, ff_effects_max=2,
+            version=version, bustype=getattr(e, "BUS_VIRTUAL", 0x06),
         )
         self._ff_thread = threading.Thread(target=self._ff_loop, daemon=True)
         self._ff_thread.start()

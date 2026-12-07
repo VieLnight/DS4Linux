@@ -46,12 +46,12 @@ class HidRaw:
             buf[0], buf[1], buf[2] = 0x11, 0x80, 0xFF
             buf[3] = flags
             buf[6], buf[7] = self._small, self._large
-            buf[8], buf[9], buf[10] = self._b(), self._g, self._r
+            buf[8], buf[9], buf[10] = self._scaled_rgb()
         else:
             buf[0], buf[1], buf[2] = 0x05, 0xFF, 0x00
             buf[3] = flags
             buf[4], buf[5] = self._small, self._large
-            buf[6], buf[7], buf[8] = self._r, self._g, self._b
+            buf[6], buf[7], buf[8] = self._scaled_rgb()
         return buf
 
     def _ds_report(self) -> bytearray:
@@ -63,7 +63,7 @@ class HidRaw:
         buf[1], buf[2] = 0xFF, 0xF7
         buf[3] = self._small
         buf[4] = self._large
-        buf[45], buf[46], buf[47] = self._r, self._g, self._b
+        buf[45], buf[46], buf[47] = self._scaled_rgb()
         return buf
 
     def _write(self, buf: bytearray) -> None:
@@ -72,6 +72,12 @@ class HidRaw:
                 os.write(self._fd, bytes(buf))
             except OSError:
                 pass
+
+    def _scaled_rgb(self) -> tuple[int, int, int]:
+        return tuple(
+            int(channel * self._brightness)
+            for channel in (self._r, self._g, self._b)
+        )
 
     def _b(self) -> int:
         return int(self._b * self._brightness)

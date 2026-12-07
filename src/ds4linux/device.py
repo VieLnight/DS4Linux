@@ -43,14 +43,30 @@ def is_bluetooth(dev_node: str) -> bool:
 
 def list_ds4() -> list[tuple[str, int, str]]:
     out = []
+    virtual_bus = getattr(e, "BUS_VIRTUAL", 0x06)
+
     for path in list_devices():
+        d = None
         try:
             d = InputDevice(path)
+
+            # Never treat our own virtual controllers as physical DS4s.
+            if d.info.bustype == virtual_bus:
+                continue
+
+            if (
+                d.info.vendor == DS4_VENDOR
+                and d.info.product in DS4_PRODUCTS
+                and e.BTN_SOUTH in d.capabilities().get(e.EV_KEY, [])
+            ):
+                out.append((path, d.info.product, d.name))
+
         except (OSError, PermissionError):
             continue
-        if d.info.vendor == DS4_VENDOR and d.info.product in DS4_PRODUCTS:
-            if e.BTN_SOUTH in d.capabilities().get(e.EV_KEY, []):
-                out.append((path, d.info.product, d.name))
+        finally:
+            if d is not None:
+                d.close()
+
     return out
 
 
