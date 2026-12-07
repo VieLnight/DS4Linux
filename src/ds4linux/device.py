@@ -130,7 +130,11 @@ class ManagedDevice:
         prof = self.profile_provider()
         if self.hid:
             lb = prof["lightbar"]
-            self.hid.set_lightbar(tuple(lb["color"]), float(lb["brightness"]))
+            brightness = (
+                float(lb["brightness"])
+                if prof.get("light_enabled", True) else 0.0
+            )
+            self.hid.set_lightbar(tuple(lb["color"]), brightness)
 
     def set_mode(self) -> None:
         """Rebuild the virtual pad after a profile mode change."""
@@ -152,7 +156,13 @@ class ManagedDevice:
                     self.dev.grab()
                     self.grabbed = True
                 except OSError:
+                    self.log(f"{self.name}: grab failed")
+            elif not prof["grab"] and self.grabbed:
+                try:
+                    self.dev.ungrab()
+                except OSError:
                     pass
+                self.grabbed = False
         elif self.grabbed:
             try:
                 self.dev.ungrab()

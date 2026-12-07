@@ -14,7 +14,8 @@ CFG_FILE = CFG_DIR / "profiles.json"
 DEFAULT_PROFILE = {
     "label": "Default",
     "mode": PROFILE_DS4,
-    "lightbar": {"color": [0, 90, 255], "brightness": 1.0, "effect": "solid"},
+    "lightbar": {"color": [0, 90, 255], "brightness": 1.0, "effect": "solid", "speed": 50},
+    "light_enabled": True,
     "deadzone": {
         "left": 0.08, "right": 0.08,
         "left_anti": 0.0, "right_anti": 0.0,
